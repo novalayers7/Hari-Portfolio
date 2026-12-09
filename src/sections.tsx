@@ -7,7 +7,7 @@ import { about, journey, journeyVisuals, testimonials, letter, site } from './da
 export function AboutHome() {
   return (
     <section className="wrap about-grid">
-      <Reveal className="polaroid-wrap"><div className="polaroid"><div className="polaroid-img"><img src="/about me image.png" alt="Hariharan" loading="lazy" /></div><p className="script cap">that's me :)</p></div></Reveal>
+      <Reveal className="polaroid-wrap"><div className="polaroid"><div className="polaroid-img"><img src="/about me image.jpeg" alt="Hariharan" loading="lazy" /></div><p className="script cap">that's me :)</p></div></Reveal>
       <div>
         <Reveal><Eyebrow>ABOUT ME</Eyebrow></Reveal>
         <Reveal delay={0.05}><h2 className="big left">a little about myself</h2></Reveal>
