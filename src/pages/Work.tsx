@@ -1,98 +1,10 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type RefObject, type TouchEvent, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type RefObject, type TouchEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Sky, Eyebrow, Reveal, RiseText } from '../components'
+import { Sky, Eyebrow, RiseText } from '../components'
 import { projects, measurementNote, type Project } from '../data/content'
 
 const filters = ['All work', 'Lead generation', 'WhatsApp', 'Awareness']
 const focusable = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-const testimonialVideos: { id: number; title: string; src: string | null; poster: string | null }[] = [
-  { id: 1, title: 'Testimonial 01', src: null, poster: null },
-  { id: 2, title: 'Testimonial 02', src: null, poster: null },
-  { id: 3, title: 'Testimonial 03', src: null, poster: null },
-  { id: 4, title: 'Testimonial 04', src: null, poster: null },
-  { id: 5, title: 'Testimonial 05', src: null, poster: null },
-  { id: 6, title: 'Testimonial 06', src: null, poster: null },
-]
-
-function TestimonialVideoCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null)
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const drag = useRef<{ x: number; scroll: number } | null>(null)
-  const [active, setActive] = useState<(typeof testimonialVideos)[number] | null>(null)
-  const [canPrevious, setCanPrevious] = useState(false)
-  const [canNext, setCanNext] = useState(true)
-  const syncEdges = () => {
-    const track = trackRef.current
-    if (!track) return
-    setCanPrevious(track.scrollLeft > 2)
-    setCanNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 2)
-  }
-  const scroll = (direction: number) => {
-    const track = trackRef.current
-    const card = track?.querySelector<HTMLElement>('.testimonial-video-card')
-    if (track && card) track.scrollBy({ left: direction * (card.offsetWidth + 22), behavior: 'smooth' })
-  }
-
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-    syncEdges()
-    const observer = new ResizeObserver(syncEdges)
-    observer.observe(track)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (!active?.src) return
-    const previousOverflow = document.body.style.overflow
-    const closeOnEscape = (event: globalThis.KeyboardEvent) => { if (event.key === 'Escape') setActive(null) }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', closeOnEscape)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', closeOnEscape)
-      if (videoRef.current) { videoRef.current.pause(); videoRef.current.currentTime = 0 }
-    }
-  }, [active])
-
-  const beginDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== 'mouse' || (event.target as HTMLElement).closest('button')) return
-    const track = trackRef.current
-    if (!track) return
-    drag.current = { x: event.clientX, scroll: track.scrollLeft }
-    track.setPointerCapture(event.pointerId)
-  }
-  const moveDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!drag.current || !trackRef.current) return
-    trackRef.current.scrollLeft = drag.current.scroll - (event.clientX - drag.current.x)
-  }
-  const endDrag = () => { drag.current = null }
-
-  return <>
-    <div className="testimonial-carousel-controls">
-      <button type="button" className="testimonial-carousel-arrow" onClick={() => scroll(-1)} disabled={!canPrevious} aria-label="Scroll testimonials left">&#8592;</button>
-      <button type="button" className="testimonial-carousel-arrow" onClick={() => scroll(1)} disabled={!canNext} aria-label="Scroll testimonials right">&#8594;</button>
-    </div>
-    <div ref={trackRef} className="testimonial-video-track" tabIndex={0} role="region" aria-label="Client testimonial videos" onScroll={syncEdges}
-      onKeyDown={event => { if (event.key === 'ArrowLeft') { event.preventDefault(); scroll(-1) } else if (event.key === 'ArrowRight') { event.preventDefault(); scroll(1) } }}
-      onPointerDown={beginDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
-      {testimonialVideos.map(video => video.src ? <button type="button" key={video.id} className="testimonial-video-card has-video" onClick={() => setActive(video)} aria-label={`Play ${video.title}`}>
-        {video.poster ? <img src={video.poster} alt="" loading="lazy" /> : <video src={video.src} preload="metadata" muted playsInline />}
-        <span className="testimonial-play" aria-hidden="true">&#9654;</span>
-      </button> : <div key={video.id} className="testimonial-video-card placeholder" aria-label={`${video.title}, video coming soon`}>
-        <span className="testimonial-play" aria-hidden="true">&#9654;</span><span className="testimonial-coming">Video Coming Soon</span>
-      </div>)}
-    </div>
-    <AnimatePresence>
-      {active?.src && <motion.div className="testimonial-video-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setActive(null) }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-        <motion.div className="testimonial-video-modal" role="dialog" aria-modal="true" aria-label={active.title} initial={{ opacity: 0, y: 16, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .99 }}>
-          <button type="button" className="testimonial-video-close" onClick={() => setActive(null)} aria-label="Close video">&#215;</button>
-          <video ref={videoRef} key={active.src} src={active.src} poster={active.poster ?? undefined} controls autoPlay playsInline preload="metadata" />
-        </motion.div>
-      </motion.div>}
-    </AnimatePresence>
-  </>
-}
 
 function ProjectSlider({ project, onOpen }: { project: Project; onOpen: (opener: HTMLElement) => void }) {
   const slides = project.images ?? [project.image]
@@ -173,11 +85,6 @@ export default function Work() {
           </AnimatePresence>
         </motion.div>
         <p className="note center-note">{measurementNote}</p>
-      </section>
-
-      <section className="wrap client-testimonials">
-        <Reveal className="center"><Eyebrow>CLIENT TESTIMONIALS</Eyebrow><h2 className="big compact-section-title">Client Testimonials</h2><p className="sub">Real experiences and feedback from the people I've worked with.</p></Reveal>
-        <TestimonialVideoCarousel />
       </section>
 
       <AnimatePresence>
