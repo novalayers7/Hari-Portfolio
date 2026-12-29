@@ -14,11 +14,12 @@ export const stats = [
   { n: 50000, suffix: '+', label: 'Reported leads across selected lead campaigns' },
   { n: 25000, suffix: '+', label: 'Messaging conversations across selected campaigns' },
   { ...projectCount, label: 'Client projects across multiple industries' },
-  { n: 1, suffix: '+', label: 'Year of hands-on real-project experience' },
+  { n: 10, prefix: '₹', suffix: 'L+', label: 'Ad Spend Managed', detail: 'Across Meta Ads Campaigns' },
 ]
 export const statement = 'Effective marketing starts with understanding the business — not just running advertisements.'
 export const measurementNote = 'Platform-reported results from different report windows. Campaign metrics can overlap; totals do not represent verified unique customers or completed sales. Client-reported revenue is contextual and not independently attributable to ads.'
 export const about = {
+  portrait: '/about me image.jpeg',
   paragraphs: [
     "I'm Hariharan, a Performance Marketer and Meta Ads Specialist passionate about connecting marketing strategies with real business opportunities.",
     'My journey began with a six-month Digital Marketing and Business Analytics program at KGiSL MicroCollege, Coimbatore, followed by a three-month internship as a Junior SEO Analyst.',

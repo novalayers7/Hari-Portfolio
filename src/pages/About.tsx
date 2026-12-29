@@ -4,7 +4,6 @@ import { Sky, Eyebrow, Reveal, RiseText } from '../components'
 import { about, statement, tools, education, skillPills, why, journey, journeyVisuals } from '../data/content'
 
 const aboutImages = {
-  portrait: '/about me image.png',
   viralInsights: '/THE ONE THAT BROKE OUT - image.jpeg',
   reels: '/not-a-one-off 1 .jpeg',
   reachInsights: '/not-a-one-off 2.png',
@@ -58,15 +57,15 @@ export default function About() {
   return (
     <main className="about-page">
       <Sky>
-        <span className="chip">ABOUT ME</span>
-        <h1 className="sky-h"><RiseText text="beyond campaigns." delay={0.3} /><br /><span className="script"><RiseText text="focused on business growth" delay={0.55} /></span></h1>
+        <span className="chip">About Me</span>
+        <h1 className="sky-h"><RiseText text="Beyond Campaigns." delay={0.3} /><br /><span className="script"><RiseText text="Focused on Business Growth" delay={0.55} /></span></h1>
         <p className="sky-sub">Performance Marketer | Meta Ads Specialist</p>
       </Sky>
 
       <section className="wrap about-grid about-intro">
-        <Reveal className="polaroid-wrap"><div className="polaroid"><AboutImage src={aboutImages.portrait} ratio="4/5" className="polaroid-img" /><p className="script cap">that's me :)</p></div></Reveal>
+        <Reveal className="polaroid-wrap"><div className="polaroid"><AboutImage src={about.portrait} alt="Hariharan" ratio="4/5" className="polaroid-img" /><p className="script cap">that's me :)</p></div></Reveal>
         <div className="about-copy">
-          <Reveal><Eyebrow>A LITTLE ABOUT MYSELF</Eyebrow><h2 className="about-page-title">a little about myself</h2></Reveal>
+          <Reveal><Eyebrow>A LITTLE ABOUT MYSELF</Eyebrow><h2 className="about-page-title">A Little About Myself</h2></Reveal>
           {about.paragraphs.map((p, i) => <Reveal key={i} delay={i * 0.06}><p className="body">{p}</p></Reveal>)}
           <Reveal><p className="quote">{statement}</p></Reveal>
         </div>
@@ -77,7 +76,7 @@ export default function About() {
       <ContentFeed />
 
       <section className="wrap about-credentials">
-        <Reveal className="center"><Eyebrow>CREDENTIALS</Eyebrow><h2 className="big">education & <em className="script-blue">certifications</em></h2></Reveal>
+        <Reveal className="center"><Eyebrow>CREDENTIALS</Eyebrow><h2 className="big">Education & <em className="script-blue">Certifications</em></h2></Reveal>
         <Reveal className="feature">
           <div className="feature-img"><AboutImage src={aboutImages.courseCertificate} ratio="4/3" /></div>
           <div><span className="tag-pill">EDUCATION</span><h3>Digital Marketing & Business Analytics</h3>
@@ -91,14 +90,14 @@ export default function About() {
       </section>
 
       <section className="wrap about-skills">
-        <Reveal className="center"><Eyebrow>TOOLBOX</Eyebrow><h2 className="big">skills & tools</h2></Reveal>
+        <Reveal className="center"><Eyebrow>TOOLBOX</Eyebrow><h2 className="big">Skills & Tools</h2></Reveal>
         <div className="pills">{skillPills.map(x => <Reveal key={x} className="pill">{x}</Reveal>)}</div>
         <ToolMarquee />
         <p className="note center-note">Google Ads, GA4, Tag Manager and Search Console are foundational knowledge, not client-project delivery.</p>
       </section>
 
       <section className="wrap about-why">
-        <Reveal className="center"><Eyebrow>WHY WORK WITH ME?</Eyebrow><h2 className="big">more than running ads.</h2><p className="sub">Understanding your business comes first.</p></Reveal>
+        <Reveal className="center"><Eyebrow>WHY WORK WITH ME?</Eyebrow><h2 className="big">More Than Running Ads.</h2><p className="sub">Understanding your business comes first.</p></Reveal>
         <div className="why">{why.map(([t, d], i) => <Reveal key={t} delay={(i % 3) * 0.08} className="why-i"><h4>{t}</h4><p>{d}</p></Reveal>)}</div>
       </section>
       <CertificateViewer certificate={activeCertificate} onClose={closeCertificate} openerRef={certificateOpenerRef} />
@@ -126,9 +125,9 @@ function ToolMarquee() {
   </div>
 }
 
-function AboutImage({ src, ratio, className = '' }: { src?: string | null; ratio: string; className?: string }) {
+function AboutImage({ src, ratio, alt = '', className = '' }: { src?: string | null; ratio: string; alt?: string; className?: string }) {
   return <div className={`about-image ${className}`} style={{ aspectRatio: ratio }} aria-hidden={!src}>
-    {src && <img src={src} alt="" loading="lazy" />}
+    {src && <img src={src} alt={alt} loading="lazy" />}
   </div>
 }
 
@@ -139,7 +138,7 @@ function CareerTimeline({ onOpenCertificate }: { onOpenCertificate: (certificate
   const lineProgress = useTransform(scrollYProgress, [0, 1], [0, 1])
   return (
     <section ref={ref} className="wrap about-career">
-      <Reveal className="center"><Eyebrow>EXPERIENCE</Eyebrow><h2 className="big compact-section-title">the journey so far</h2><p className="sub">From first campaigns to managing Meta Ads end to end, and counting.</p></Reveal>
+      <Reveal className="center"><Eyebrow>EXPERIENCE</Eyebrow><h2 className="big compact-section-title">The Journey So Far</h2><p className="sub">From first campaigns to managing Meta Ads end to end, and counting.</p></Reveal>
       <div className="career-list">
         <motion.div className="career-line" aria-hidden style={{ scaleY: prefersReducedMotion ? 1 : lineProgress }} />
         {aboutJourney.map((item, index) => (
@@ -212,7 +211,7 @@ function ContentFeed() {
   const reels = [['3.9M', 'Views'], ['1.3M', 'Reach'], ['44.3K', 'Link Clicks']]
   return (
     <section className="wrap content-feed">
-      <Reveal className="center"><Eyebrow>NOT A ONE-OFF</Eyebrow><h2 className="big feature-heading">a feed that keeps <em className="script-blue">hitting</em></h2>
+      <Reveal className="center"><Eyebrow>NOT A ONE-OFF</Eyebrow><h2 className="big feature-heading">A Feed That Keeps <em className="script-blue">Hitting</em></h2>
         <p className="sub">It wasn't just one viral moment. Across multiple campaigns, consistent creative strategies and performance-driven execution delivered millions of views, meaningful engagement, and measurable audience growth.</p></Reveal>
       <div className="feed-gallery">
         <Reveal className="feed-column feed-reels"><AboutImage src={aboutImages.reels} ratio="4/3" />

@@ -7,10 +7,10 @@ import { about, journey, journeyVisuals, testimonials, letter, site } from './da
 export function AboutHome() {
   return (
     <section className="wrap about-grid">
-      <Reveal className="polaroid-wrap"><div className="polaroid"><div className="polaroid-img"><img src="/about me image.jpeg" alt="Hariharan" loading="lazy" /></div><p className="script cap">that's me :)</p></div></Reveal>
+      <Reveal className="polaroid-wrap"><div className="polaroid"><div className="polaroid-img"><img src={about.portrait} alt="Hariharan" loading="lazy" /></div><p className="script cap">that's me :)</p></div></Reveal>
       <div>
-        <Reveal><Eyebrow>ABOUT ME</Eyebrow></Reveal>
-        <Reveal delay={0.05}><h2 className="big left">a little about myself</h2></Reveal>
+        <Reveal><Eyebrow>About Me</Eyebrow></Reveal>
+        <Reveal delay={0.05}><h2 className="big left">A Little About Myself</h2></Reveal>
         {about.paragraphs.slice(0, 2).map((p, i) => <Reveal key={i} delay={0.08 * (i + 1)}><p className="body">{p}</p></Reveal>)}
         <Reveal><p className="sign script-blue">Hariharan.</p><Link className="btn dark" to="/about">More about me →</Link></Reveal>
       </div>
@@ -51,7 +51,7 @@ export function Journey({ className = '' }: { className?: string }) {
   const x = useTransform(p, [0, 1], [0, -dx])
   return (
     <section className={`journey ${className}`}>
-      <Reveal className="center wrap-pad"><Eyebrow>EXPERIENCE</Eyebrow><h2 className="big compact-section-title">the journey so far</h2><p className="sub">From first campaigns to managing Meta Ads end to end, and counting.</p></Reveal>
+      <Reveal className="center wrap-pad"><Eyebrow>EXPERIENCE</Eyebrow><h2 className="big compact-section-title">The Journey So Far</h2><p className="sub">From first campaigns to managing Meta Ads end to end, and counting.</p></Reveal>
       <div ref={outer} style={{ height: h }}>
         <div ref={stick} className="j-stick" role="region" aria-label="Experience timeline">
           <motion.div ref={track} className="j-track" style={{ x }}>
@@ -80,7 +80,7 @@ export function Journey({ className = '' }: { className?: string }) {
 export function Testimonials() {
   return (
     <section className="wrap recommendations">
-      <Reveal className="center"><Eyebrow>RECOMMENDATIONS</Eyebrow><h2 className="big compact-section-title">what people say about me</h2><p className="sub">Sample review copy awaiting approval; these are not verified client statements.</p></Reveal>
+      <Reveal className="center"><Eyebrow>RECOMMENDATIONS</Eyebrow><h2 className="big compact-section-title">What People Say About Me</h2><p className="sub">Sample review copy awaiting approval; these are not verified client statements.</p></Reveal>
       <div className="t-grid">{testimonials.map((t, i) => (
         <Reveal key={i} delay={i * 0.1} className="t-card">
           <svg width="48" height="40" viewBox="0 0 48 40" aria-hidden><path d="M0 40V22C0 9 7 2 20 0v8c-6 1-9 5-9 10h9v22zM26 40V22c0-13 7-20 20-22v8c-6 1-9 5-9 10h9v22z" fill="#1a7fe8" /></svg>

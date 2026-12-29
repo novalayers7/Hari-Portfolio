@@ -12,7 +12,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero-copy">
           <motion.p className="hey" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>👋 Hey, I'm <b>Hariharan</b></motion.p>
-          <h1><RiseText text="performance" delay={0.4} /><RiseText text="marketer" delay={0.55} /><span className="script"><RiseText text="& meta ads" delay={0.8} /><br /><RiseText text="specialist" delay={0.95} /></span></h1>
+          <h1><RiseText text="Performance" delay={0.4} /><RiseText text="Marketer" delay={0.55} /><span className="script"><RiseText text="& Meta Ads" delay={0.8} /><br /><RiseText text="Specialist" delay={0.95} /></span></h1>
           <motion.p className="hero-sub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>{hero.badge}</motion.p>
           <motion.div className="hero-row" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35 }}>
             <Link className="btn dark" to="/work">Explore My Work →</Link>
@@ -22,15 +22,15 @@ export default function Home() {
       </section>
 
       <section className="wrap what">
-        <Eyebrow>WHAT I DO</Eyebrow>
+        <Eyebrow>What I Do</Eyebrow>
         <div className="what-body"><ScrollWords text={hero.intro} />
           <div className="stats">{stats.map(s => (
-            <Reveal key={s.label} className="stat"><div className="num"><CountUp to={s.n} suffix={s.suffix} /></div><div className="rule" /><p>{s.label}</p></Reveal>))}</div>
+            <Reveal key={s.label} className="stat"><div className="num">{s.prefix}<CountUp to={s.n} suffix={s.suffix} /></div><p>{s.label}</p>{s.detail && <small>{s.detail}</small>}</Reveal>))}</div>
           <p className="note">{measurementNote}</p></div>
       </section>
 
       <section className="wrap selected">
-        <Reveal className="center"><Eyebrow>SELECTED WORK</Eyebrow><h2 className="big">check out some of my work</h2><p className="sub">A few brands I've helped grow, and the thinking behind them.</p></Reveal>
+        <Reveal className="center"><Eyebrow>SELECTED WORK</Eyebrow><h2 className="big">Check Out Some of My Work</h2><p className="sub">A few brands I've helped grow, and the thinking behind them.</p></Reveal>
         <div className="stack">
           {featured.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
 
@@ -42,7 +42,7 @@ export default function Home() {
       <Journey />
 
       <section className="wrap approach">
-        <Reveal className="center"><Eyebrow>MY WORKING APPROACH</Eyebrow><h2 className="big">research first. strategy next. <em className="script-blue">performance always.</em></h2></Reveal>
+        <Reveal className="center"><Eyebrow>MY WORKING APPROACH</Eyebrow><h2 className="big">Research First. Strategy Next. <em className="script-blue">Performance Always.</em></h2></Reveal>
         <div className="steps">{approach.map(([t, d], i) => (
           <Reveal key={t} delay={(i % 4) * 0.07} className="step"><span className="idx blue">{String(i + 1).padStart(2, '0')}</span><h4>{t}</h4><p>{d}</p></Reveal>))}</div>
         <p className="philo">Understand the business. Build the right strategy. Execute with purpose. Improve through data.</p>

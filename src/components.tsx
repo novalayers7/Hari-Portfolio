@@ -130,7 +130,7 @@ export function Footer() {
   return (
     <footer className="foot">
       <div className="foot-in">
-        <Reveal><h2 className="foot-h">lets <em>grow</em><br />incredible work<br />together.</h2></Reveal>
+        <Reveal><h2 className="foot-h">Let’s <em>Grow</em><br />Incredible Work<br />Together.</h2></Reveal>
         <div className="foot-cols">
           <div><span className="lbl">Email</span><a className="mail" href={`mailto:${site.email}`}>{site.email}</a></div>
           <div><span className="lbl">Social</span><div className="soc">

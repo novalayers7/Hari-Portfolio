@@ -152,7 +152,7 @@ export default function Work() {
     <>
       <Sky className="work-hero">
         <span className="chip">WORK</span>
-        <h1 className="sky-h"><RiseText text="every brand I've" delay={0.3} /><br /><RiseText text="helped" delay={0.5} /> <span className="script"><RiseText text="grow" delay={0.65} /></span></h1>
+        <h1 className="sky-h"><RiseText text="Every Brand I've" delay={0.3} /><br /><RiseText text="Helped" delay={0.5} /> <span className="script"><RiseText text="Grow" delay={0.65} /></span></h1>
         <p className="sky-sub">Real campaigns across apparel, retail, jewellery and home services. Open any card for the full case study.</p>
       </Sky>
       <section className="wrap work">
@@ -176,7 +176,7 @@ export default function Work() {
       </section>
 
       <section className="wrap client-testimonials">
-        <Reveal className="center"><Eyebrow>CLIENT TESTIMONIALS</Eyebrow><h2 className="big compact-section-title">client testimonials</h2><p className="sub">Real experiences and feedback from the people I've worked with.</p></Reveal>
+        <Reveal className="center"><Eyebrow>CLIENT TESTIMONIALS</Eyebrow><h2 className="big compact-section-title">Client Testimonials</h2><p className="sub">Real experiences and feedback from the people I've worked with.</p></Reveal>
         <TestimonialVideoCarousel />
       </section>
 
